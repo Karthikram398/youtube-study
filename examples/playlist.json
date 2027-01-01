@@ -1,0 +1,62 @@
+{
+  "title": "A night photo walk",
+  "videos": [
+    {
+      "title": "Photographing a neon sign",
+      "moments": [
+        {
+          "seconds": 12,
+          "kind": "context",
+          "caption": "I want to read the letters without losing the shape of the sign.",
+          "screen": "Hotel sign · tripod"
+        },
+        {
+          "seconds": 36,
+          "kind": "rejected",
+          "caption": "Look at the middle of the O. The glow has swallowed the hole.",
+          "screen": "ISO 800 · f/4 · 1/15 s"
+        },
+        {
+          "seconds": 58,
+          "kind": "kept",
+          "caption": "There it is. I’ll keep this darker one and lift the shadows later.",
+          "screen": "ISO 200 · f/4 · 1/15 s"
+        }
+      ]
+    },
+    {
+      "title": "Freezing a cyclist",
+      "moments": [
+        {
+          "seconds": 25,
+          "kind": "rejected",
+          "caption": "I can see two edges on the rider’s helmet. I need a faster shutter.",
+          "screen": "ISO 200 · f/2 · 1/60 s"
+        },
+        {
+          "seconds": 74,
+          "kind": "kept",
+          "caption": "Now the helmet is sharp. I’ll take the extra noise.",
+          "screen": "ISO 800 · f/2 · 1/250 s"
+        }
+      ]
+    },
+    {
+      "title": "Catching the last tram",
+      "moments": [
+        {
+          "seconds": 19,
+          "kind": "context",
+          "caption": "This time I want a streak of light and a sharp station sign.",
+          "screen": "Platform · tripod"
+        },
+        {
+          "seconds": 81,
+          "kind": "kept",
+          "caption": "The tram draws a line from one end of the frame to the other. This one works.",
+          "screen": "ISO 100 · f/8 · 2 s"
+        }
+      ]
+    }
+  ]
+}

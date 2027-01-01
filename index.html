@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-y+DeiPG+k8vEwzgRtfq2ITMPjOwDj/5Jsh2gGbF4hTg='; base-uri 'none'; form-action 'none'">
+<title>YouTube Study · Playlist notes</title>
+<style>
+:root{color-scheme:light dark;--base:#f6f6f2;--card:#fff;--ink:#1d2931;--soft:#52626d;--rule:#d7dfdf;--active:#0e6658;--tint:#e7f4ee;--rust:#a9411a;--accent:#e1fa85}
+@media(prefers-color-scheme:dark){:root{--base:#131c21;--card:#1c282e;--ink:#f5f5eb;--soft:#b8c7cc;--rule:#405057;--active:#94e8bf;--tint:#263f39;--rust:#ffb08f}}
+*{box-sizing:border-box}body{background:var(--base);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0 auto;max-width:1180px;padding:22px clamp(16px,4vw,54px);overflow-wrap:anywhere}
+header,.tools,.titleline,.choices{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid var(--rule);padding-bottom:18px}.tools{justify-content:start}
+.brand{font-size:19px;letter-spacing:-.03em;font-weight:680;display:flex;align-items:center;gap:10px}.mark{display:inline-grid;place-items:center;border-radius:9px;background:#164b41;color:var(--accent);width:31px;height:28px;font-size:14px}
+h1{font:500 clamp(32px,5vw,56px)/1.05 Georgia,serif;margin:10px 0;letter-spacing:-.04em}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.025em;margin:6px 0}
+p{margin:6px 0 14px}.intro{margin:28px 0 20px}.intro p{color:var(--soft)}small,time,.label{font:600 12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.03em;color:var(--soft)}.label{text-transform:uppercase;color:var(--active)}
+button,select,input,textarea,.upload{font:inherit;border:1px solid var(--rule);border-radius:9px;background:var(--card);color:var(--ink);padding:10px 13px;max-width:100%;min-width:0}
+button,select,.upload{cursor:pointer}button,.upload{font-weight:600;font-size:14px}
+button:hover,.upload:hover{border-color:var(--active)}:focus-visible,.upload:focus-within{outline:3px solid var(--active);outline-offset:3px}
+.upload{position:relative}.upload input{position:absolute;opacity:0;width:100%;height:100%;inset:0;cursor:pointer}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:22px 0}
+label{display:block;font-size:14px;font-weight:600}input,select,textarea{display:block;width:100%;font-size:16px;font-weight:400;margin-top:6px}
+.layout{display:grid;grid-template-columns: minmax(260px,.86fr) minmax(0,1.3fr);gap:22px;align-items:start}
+.panel{background:var(--card);border-radius:17px;border:1px solid var(--rule);padding:clamp(16px,2.4vw,27px)}
+#results{max-height:530px;overflow:auto;padding:4px}#results button{display:block;text-align:left;width:100%;padding:14px;margin-bottom:9px;border-radius:13px;white-space:normal}
+#results button[aria-pressed=true]{border-color:var(--active);background:var(--tint)}
+#results strong,#results .snippet{display:block;margin-top:4px}.snippet{font-weight:400;font-size:14px;color:var(--soft)}
+.kept{color:var(--active)}.rejected,#error{color:var(--rust)}
+.screen{background:linear-gradient(135deg,#102b36,#203944);border-radius:13px;padding:18px;margin:18px 0;color:#f6f8ed}
+.screen small{color:#c6d6da}.screen p{font:500 clamp(20px,2.4vw,27px)/1.3 ui-monospace,monospace;letter-spacing:-.04em;color:var(--accent);margin:18px 0 8px}
+#caption{font:21px/1.45 Georgia,serif;white-space:pre-wrap}#screen{white-space:pre-wrap}
+#status{padding:0 4px 10px;display:block}#save{background:var(--active);color:var(--base);border:0}#save:disabled{opacity:.45;cursor:default}
+textarea{resize:vertical;min-height:78px}.choices{margin-top:15px}#noteHelp{max-width:230px}hr{border:0;border-top:1px solid var(--rule);margin:20px 0}
+footer{margin:26px 0;color:var(--soft);font-size:14px}#jump{display:none}
+@media(max-width:730px){.layout{grid-template-columns:1fr;gap:14px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:span 2}#results{max-height:250px}#jump{display:block}header{gap:14px}.intro{margin:20px 0}.filters{margin:15px 0}.panel{scroll-margin-top:10px}select{padding:10px 6px}#noteHelp{max-width:none}}
+</style></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">▶</span>YouTube Study</div>
+<div class="tools"><label class="upload">Open JSON<input type="file" id="file" accept=".json,application/json"></label><button id="reset">Load example</button></div></header>
+<main>
+<div class="intro"><span id="source" class="label">Fictional playlist</span><h1 id="title">A night photo walk</h1>
+<p id="hint">Which shot worked at ISO 800? Search the screen readings, then compare the captions.</p></div>
+<p id="error" role="alert"></p>
+<div class="filters">
+<label>Search across videos<input id="query" type="search" placeholder="Try ISO 800" maxlength="120" autocomplete="off"></label>
+<label>Search in<select id="channel"><option value="both">Both sources</option><option value="caption">Captions</option><option value="screen">Screen text</option></select></label>
+<label>Focus<select id="focus"><option value="all">All moments</option><option value="kept">Kept</option><option value="rejected">Rejected</option><option value="context">Context</option></select></label>
+</div>
+<small id="status" role="status"></small>
+<div class="layout">
+<div id="results" role="group" aria-label="Jump to a timestamp"></div>
+<section class="panel" id="detail" tabindex="-1" aria-label="Source at selected timestamp">
+<div id="evidence">
+<div class="titleline"><time id="timestamp"></time><strong id="kind"></strong></div>
+<h2 id="video"></h2>
+<div class="screen"><small>ON SCREEN · TRANSCRIBED TEXT</small><p id="screen"></p></div>
+<small>CAPTION</small><p id="caption"></p>
+<button id="jump">Back to matches</button><hr>
+</div>
+<label for="note">What do you want to remember?</label>
+<textarea id="note" rows="2" maxlength="2000" placeholder="Add one note for the current selection." autocomplete="off"></textarea>
+<div class="choices"><small id="noteHelp">Includes all matches with timestamps and both sources.</small><button id="save">Save notes</button></div>
+</section>
+</div>
+<footer>Offline reader · Uses prepared text, labels and times. No video streaming or model calls. Changing filters keeps your draft. Opening another playlist clears it. Saved text files stay on your device.</footer>
+</main>
+<noscript>Enable JavaScript to inspect the playlist, or read examples/notes.txt.</noscript>
+<script type="application/json" id="sample">
+{
+  "title": "A night photo walk",
+  "videos": [
+    {
+      "title": "Photographing a neon sign",
+      "moments": [
+        {
+          "seconds": 12,
+          "kind": "context",
+          "caption": "I want to read the letters without losing the shape of the sign.",
+          "screen": "Hotel sign · tripod"
+        },
+        {
+          "seconds": 36,
+          "kind": "rejected",
+          "caption": "Look at the middle of the O. The glow has swallowed the hole.",
+          "screen": "ISO 800 · f/4 · 1/15 s"
+        },
+        {
+          "seconds": 58,
+          "kind": "kept",
+          "caption": "There it is. I’ll keep this darker one and lift the shadows later.",
+          "screen": "ISO 200 · f/4 · 1/15 s"
+        }
+      ]
+    },
+    {
+      "title": "Freezing a cyclist",
+      "moments": [
+        {
+          "seconds": 25,
+          "kind": "rejected",
+          "caption": "I can see two edges on the rider’s helmet. I need a faster shutter.",
+          "screen": "ISO 200 · f/2 · 1/60 s"
+        },
+        {
+          "seconds": 74,
+          "kind": "kept",
+          "caption": "Now the helmet is sharp. I’ll take the extra noise.",
+          "screen": "ISO 800 · f/2 · 1/250 s"
+        }
+      ]
+    },
+    {
+      "title": "Catching the last tram",
+      "moments": [
+        {
+          "seconds": 19,
+          "kind": "context",
+          "caption": "This time I want a streak of light and a sharp station sign.",
+          "screen": "Platform · tripod"
+        },
+        {
+          "seconds": 81,
+          "kind": "kept",
+          "caption": "The tram draws a line from one end of the frame to the other. This one works.",
+          "screen": "ISO 100 · f/8 · 2 s"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const kinds={context:'Context',kept:'Kept',rejected:'Rejected'};
+const clock=s=>[...(s>=3600?[Math.floor(s/3600)]:[]),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+function requireValid(ok){if(!ok)throw new Error('Invalid evidence')}
+function field(s,max){
+ requireValid(typeof s==='string'&&s.length<=max&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(s));
+ return s.trim();
+}
+function playlist(data){
+ const title=field(data.title,150),rows=[];
+ requireValid(title&&Array.isArray(data.videos)&&data.videos.length&&data.videos.length<=100);
+ data.videos.forEach((v,i)=>{
+  const video=field(v.title,150),times=new Set();
+  requireValid(video&&Array.isArray(v.moments)&&v.moments.length);
+  const group=v.moments.map(m=>{
+   const {seconds,caption='',screen='',kind='context'}=m;
+   requireValid(Number.isInteger(seconds)&&seconds>=0&&seconds<=359999&&!times.has(seconds));
+   times.add(seconds);
+   const c=field(caption,1500),s=field(screen,1500);
+   requireValid((c||s)&&typeof kind==='string'&&Object.hasOwn(kinds,kind));
+   return {video,number:i+1,seconds,caption:c,screen:s,kind};
+  });
+  requireValid(rows.length+group.length<=2000);
+  rows.push(...group.sort((a,b)=>a.seconds-b.seconds));
+ });
+ return {title,rows};
+}
+let data,matches=[],revision=0;
+function display(item){
+ by('evidence').hidden=!item;
+ for(const [i,b] of [...by('results').children].entries()) b.setAttribute('aria-pressed',String(matches[i]===item));
+ if(!item)return;
+ by('timestamp').textContent='Video '+item.number+' / '+clock(item.seconds);
+ by('video').textContent=item.video;
+ by('kind').textContent=kinds[item.kind];
+ by('kind').className=item.kind;
+ by('screen').textContent=item.screen||'No screen text supplied';
+ by('caption').textContent=item.caption||'No caption supplied';
+}
+function search(){
+ const q=by('query').value.trim().toLowerCase(),ch=by('channel').value,focus=by('focus').value;
+ matches=data.rows.filter(r=>(focus==='all'||r.kind===focus)&&
+  ['caption','screen'].some(key=>(ch==='both'||key===ch)&&r[key]&&r[key].toLowerCase().includes(q)));
+ const results=by('results');
+ results.replaceChildren();
+ results.scrollTop=0;
+ const count=matches.length, videos=new Set(matches.map(m=>m.number)).size;
+ by('status').textContent=count?count+' '+(count===1?'moment':'moments')+' in '+videos+' '+(videos===1?'video':'videos'):'No matches. Try both sources or remove a filter.';
+ by('save').disabled=!count;
+ by('save').textContent='Save notes ('+count+')';
+ matches.forEach(item=>{
+  const b=document.createElement('button');
+  function add(tag,text,style){
+   const e=document.createElement(tag);e.textContent=text;e.className=style;b.append(e);
+  }
+  add('small',clock(item.seconds)+' · '+kinds[item.kind],item.kind);
+  add('strong',item.video,'');
+  const line=(ch==='caption'||(ch==='both'&&q&&item.caption.toLowerCase().includes(q)))?item.caption:(item.screen||item.caption);
+  add('span',line.length>82?line.slice(0,80)+'…':line,'snippet');
+  b.onclick=()=>{display(item);if(matchMedia('(max-width:730px)').matches)by('detail').focus()};
+  results.append(b);
+ });
+ display(matches[0]);
+}
+function load(model,demo){
+ data=model;
+ by('title').textContent=data.title;
+ by('source').textContent=demo?'Fictional playlist':'Local playlist';
+ by('hint').hidden=!demo;
+ by('note').value=by('query').value=by('error').textContent='';
+ by('query').placeholder=demo?'Try ISO 800':'Search for a phrase';
+ by('channel').value='both';by('focus').value='all';
+ search();
+}
+for(const name of ['query','channel','focus'])by(name).addEventListener('input',search);
+by('jump').onclick=()=>by('results').querySelector('[aria-pressed=true]').focus();
+by('reset').onclick=()=>{revision++;load(playlist(JSON.parse(by('sample').textContent)),true)};
+by('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ e.target.value='';
+ const ticket=++revision;
+ try{
+  requireValid(f.size>0&&f.size<=2097152);
+  const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+  const model=playlist(JSON.parse(raw));
+  if(ticket===revision)load(model,false);
+ }catch{
+  if(ticket===revision)by('error').textContent='Could not open that file. Check the playlist format and 2 MiB limit. Your current playlist is unchanged.';
+ }
+};
+function notes(){
+ const lines=[data.title,'Search: '+(by('query').value.trim()||'All'),'Source: '+by('channel').selectedOptions[0].textContent,'Focus: '+by('focus').selectedOptions[0].textContent];
+ if(by('note').value.trim())lines.push('','My note: '+by('note').value.trim());
+ for(const r of matches)lines.push('','Video '+r.number+' · '+r.video+' · '+clock(r.seconds)+' · '+kinds[r.kind],'Screen: '+(r.screen||'[missing]'),'Caption: '+(r.caption||'[missing]'));
+ return lines.join('\n')+'\n';
+}
+by('save').onclick=()=>{
+ if(!matches.length)return;
+ const a=document.createElement('a'),uri=URL.createObjectURL(new Blob([notes()],{type:'text/plain;charset=utf-8'}));
+ a.href=uri;a.download='study-notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(uri),30000);
+};
+by('reset').click();
+</script></body></html>
