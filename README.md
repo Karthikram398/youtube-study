@@ -25,6 +25,18 @@ The first comparison tells me how far the team got from where they started. If I
 
 Try searching for **utilization** in the reader. Switch **Search in** from **Both sources** to **Captions**. The result disappears because that word appears only in the slide text in this sample. The captions here are paraphrases.
 
+## What if the speaker explains a slide a few seconds later?
+
+Suppose a setting appears at 0:00 and stays until 0:10. At 0:04 the presenter explains why they kept it. My first converter grouped text by start second. Searching for the explanation lost the setting, even though it was still on screen.
+
+The [converter](skill/prepare.py) now pairs the explanation with the setting when one screen interval covers the whole caption. If the setting changes halfway through, the reader and exported note flag the timing for review. The converter keeps the original screen timestamps so you can inspect both values. A sampled interval is an estimate of what was visible.
+
+[Regression tests](skill/test_prepare.py) cover late explanations, changes within a caption and cues that start in the same second but never overlap. Run `python3 -BS -m unittest discover -s skill` from the repository root.
+
+I also tried a synthetic 12-second clip in the offline reader. The sign changed from Gate 12 to Gate 24 at six seconds. With one frame sampled every three seconds, the reader showed the right gate for captions on either side and flagged the caption spanning the change. The warning survived export. This was a clean transition aligned with a sample. A change between samples could still slip through.
+
+The next test is whether a reader can identify the right comparison and cite the right moment. I’d compare captions alone, matching by start second and matching by interval on the same clips. I’d count incorrect pairings separately from missed ones, especially around slide changes. The timing tests use constructed examples and do not measure OCR accuracy.
+
 ## What I keep in a note
 
 When I ask for a summary of a talk, a result like “seven times better” can sound complete. Starting with “What did they compare it with?” gives me a reason to keep the row of the table that explains the number.
@@ -53,6 +65,7 @@ Use a UTF-8 JSON file up to 2 MiB. Give the playlist and each video a `title` of
 | `seconds` | A whole number from 0 to 359999. Combine readings for the same second within a video |
 | `caption` | What the speaker said |
 | `screen` | Text visible in the frame |
+| `checkTiming` | Optional boolean. When true, the timing warning follows the result into the saved note |
 | `kind` | `kept`, `rejected` or `context` (the default) |
 
 Each moment needs a `caption` or `screen`. Each text field accepts one line of up to 1,500 characters. Search looks for the phrase you typed and ignores capitalization.

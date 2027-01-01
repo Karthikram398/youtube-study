@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-548wATk26VnOQvgWtTb2Z9I2uMwYbL1yvgl5md2d/UQ='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-ot1m7QRjE74wRSt5mpsr5WQICan/U0voYz9nMEobMyk='; base-uri 'none'; form-action 'none'">
 <title>YouTube Study · Playlist notes</title>
 <style>
 :root{color-scheme:light dark;--base:#f6f6f2;--card:#fff;--ink:#1d2931;--soft:#52626d;--rule:#d7dfdf;--active:#0e6658;--tint:#e7f4ee;--rust:#a9411a;--accent:#e1fa85}
@@ -53,6 +53,7 @@ footer{margin:26px 0;color:var(--soft);font-size:14px}#jump{display:none}
 <div id="evidence">
 <div class="titleline"><time id="timestamp"></time><strong id="kind"></strong></div>
 <h2 id="video"></h2>
+<p id="timing" hidden>Check the video here. The screen text may not match the whole caption.</p>
 <div class="screen"><small>WHAT THE SLIDE SHOWED</small><p id="screen"></p></div>
 <small>WHAT THEY SAID</small><p id="caption"></p>
 <button id="jump">Back to matches</button><hr>
@@ -122,7 +123,8 @@ function playlist(data){
    times.add(seconds);
    const c=field(caption,1500),s=field(screen,1500);
    requireValid((c||s)&&typeof kind==='string'&&Object.hasOwn(kinds,kind));
-   return {video,number:i+1,seconds,caption:c,screen:s,kind};
+   requireValid(m.checkTiming===undefined||typeof m.checkTiming==='boolean');
+   return {video,number:i+1,seconds,caption:c,screen:s,kind,checkTiming:m.checkTiming===true};
   });
   requireValid(rows.length+group.length<=2000);
   rows.push(...group.sort((a,b)=>a.seconds-b.seconds));
@@ -136,6 +138,7 @@ function display(item){
  if(!item)return;
  by('timestamp').textContent='Video '+item.number+' / '+clock(item.seconds);
  by('video').textContent=item.video;
+ by('timing').hidden=!item.checkTiming;
  by('kind').textContent=kinds[item.kind];
  by('kind').className=item.kind;
  by('screen').textContent=item.screen||'No screen text supplied';
@@ -195,7 +198,7 @@ by('file').onchange=async e=>{
 function notes(){
  const lines=[data.title,'Search: '+(by('query').value.trim()||'All'),'Source: '+by('channel').selectedOptions[0].textContent,'Focus: '+by('focus').selectedOptions[0].textContent];
  if(by('note').value.trim())lines.push('','My note: '+by('note').value.trim());
- for(const r of matches)lines.push('','Video '+r.number+' · '+r.video+' · '+clock(r.seconds)+' · '+kinds[r.kind],'Screen: '+(r.screen||'[missing]'),'Caption: '+(r.caption||'[missing]'));
+ for(const r of matches)lines.push('','Video '+r.number+' · '+r.video+' · '+clock(r.seconds)+' · '+kinds[r.kind]+(r.checkTiming?' · Check timing against the video':''),'Screen: '+(r.screen||'[missing]'),'Caption: '+(r.caption||'[missing]'));
  return lines.join('\n')+'\n';
 }
 by('save').onclick=()=>{

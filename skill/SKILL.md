@@ -27,7 +27,7 @@ For a playlist repeat `--video` with a short title, captions and an optional scr
 python3 -IBS skill/prepare.py --title "Photo practice" --video "Light" ../private/light.vtt ../private/screen.srt --video "Focus" ../private/focus.srt --output ../private/notes.json
 ```
 
-Use plain UTF-8 SRT or WebVTT with blank lines between cues. A cue starts a moment at the whole second containing its start time. Text that starts in the same second is combined. Cues that overlap but begin in different seconds stay separate. Compare neighboring moments when the explanation comes after the change. Each moment starts as `context`. A person needs to judge whether an example was kept or rejected.
+Use plain UTF-8 SRT or WebVTT with blank lines between cues. A cue starts a moment at the whole second containing its start time. Text that starts in the same second is combined. The converter keeps millisecond times while matching. A single screen cue that covers the entire caption group also appears at the caption timestamp. A partial overlap, competing cues or unrelated cues starting in the same second set `checkTiming` on the row. Check these against the video before citing them. A screen cue ending exactly when the caption starts has already expired. Compare neighboring moments when the explanation comes after the change. Each moment starts as `context`. A person needs to judge whether an example was kept or rejected.
 
 The browser accepts up to 100 videos, 2,000 moments and 2 MiB per JSON file. Each input track must fit in 2 MiB. Use titles up to 150 UTF-16 units and at most 1,500 units per text field per second. Divide long tracks into smaller lessons when necessary.
 

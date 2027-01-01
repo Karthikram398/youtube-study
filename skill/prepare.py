@@ -1,5 +1,6 @@
 """Turn caption and optional on-screen text tracks into offline study data."""
 import argparse
+from bisect import bisect_left, bisect_right
 import html
 import json
 import os
@@ -52,7 +53,7 @@ def cues(text):
         content = " ".join(lines[index + 1:])
         if "-->" in content:
             raise ValueError(f"Separate cues with a blank line near block {number}.")
-        yield millis(timing[1]) // 1000, clean(html.unescape(MARKUP.sub("", content)), 1500)
+        yield millis(timing[1]), millis(timing[2]), clean(html.unescape(MARKUP.sub("", content)), 1500)
 
 
 def read_track(filename):
@@ -70,6 +71,36 @@ def read_track(filename):
     return data.decode("utf-8-sig")
 
 
+def align(moments, captions, screens, budget):
+    """Enrich a caption only when one screen cue covers its whole interval."""
+    if not screens:
+        return budget
+    screens.sort()
+    starts = [start for start, _, _ in screens]
+    ends = sorted(end for _, end, _ in screens)
+    furthest = []
+    for cue in screens:
+        furthest.append(cue if not furthest or cue[1] > furthest[-1][1] else furthest[-1])
+    for second, (start, end) in captions.items():
+        # Half-open intervals. Endpoints alone do not imply overlap.
+        stop = bisect_left(starts, end)
+        overlaps = stop - bisect_right(ends, start)
+        row = moments[second]
+        if not overlaps and 'screen' not in row:
+            continue
+        if overlaps == 1:
+            left, right, text = furthest[stop - 1]
+            if left <= start and right >= end and row.get('screen', text) == text:
+                if 'screen' not in row:
+                    budget -= len(text.encode('utf-8'))
+                    if budget < 0:
+                        raise ValueError("Split the playlist into smaller files.")
+                    row['screen'] = text
+                continue
+        row['checkTiming'] = True
+    return budget
+
+
 def prepare(title, groups):
     if not 1 <= len(groups) <= 100:
         raise ValueError("Use 1 to 100 videos.")
@@ -79,12 +110,18 @@ def prepare(title, groups):
     for group in groups:
         if len(group) not in (2, 3) or (group[1] == "-" and len(group) != 3):
             raise ValueError("Give a video title, a caption track and optionally a screen track.")
-        moments = {}
+        moments, captions, screens = {}, {}, []
         for key, filename in zip(("caption", "screen"), group[1:]):
             if filename == "-" and key == "caption":
                 continue
             found = False
-            for second, value in cues(read_track(filename)):
+            for start, end, value in cues(read_track(filename)):
+                second = start // 1000
+                if key == "caption":
+                    lo, hi = captions.get(second, (start, end))
+                    captions[second] = min(lo, start), max(hi, end)
+                else:
+                    screens.append((start, end, value))
                 found = True
                 if second not in moments:
                     if remaining == 0:
@@ -98,6 +135,7 @@ def prepare(title, groups):
                 row[key] = clean(row.get(key, "") + " " + value, 1500)
             if not found:
                 raise ValueError("No cues found in a supplied track.")
+        text_budget = align(moments, captions, screens, text_budget)
         playlist["videos"].append({"title": clean(group[0], 150),
                                    "moments": [moments[s] for s in sorted(moments)]})
     output = (json.dumps(playlist, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
