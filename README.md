@@ -52,7 +52,7 @@ This repo has the reader and the tools that prepare files for it. My full workfl
 | Turn subtitle files into a searchable playlist | The [study skill](skill/SKILL.md) |
 | Read the text on screen in your own recording | The [screen text tool](tools/README.md) |
 
-**Built with:** Claude Code and Codex, yt-dlp for captions, FFmpeg and Tesseract for reading the screen, Qwen on my Mac for some of the first pass, and plain HTML and Python.
+**Built with:** AI coding tools, yt-dlp for captions, FFmpeg and Tesseract for reading the screen, Qwen on my Mac for some of the first pass, and plain HTML and Python.
 
 <details>
 <summary><b>File format and limits</b></summary>
