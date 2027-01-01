@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-y+DeiPG+k8vEwzgRtfq2ITMPjOwDj/5Jsh2gGbF4hTg='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-548wATk26VnOQvgWtTb2Z9I2uMwYbL1yvgl5md2d/UQ='; base-uri 'none'; form-action 'none'">
 <title>YouTube Study · Playlist notes</title>
 <style>
 :root{color-scheme:light dark;--base:#f6f6f2;--card:#fff;--ink:#1d2931;--soft:#52626d;--rule:#d7dfdf;--active:#0e6658;--tint:#e7f4ee;--rust:#a9411a;--accent:#e1fa85}
@@ -38,11 +38,11 @@ footer{margin:26px 0;color:var(--soft);font-size:14px}#jump{display:none}
 <header><div class="brand"><span class="mark" aria-hidden="true">▶</span>YouTube Study</div>
 <div class="tools"><label class="upload">Open JSON<input type="file" id="file" accept=".json,application/json"></label><button id="reset">Load example</button></div></header>
 <main>
-<div class="intro"><span id="source" class="label">Fictional playlist</span><h1 id="title">A night photo walk</h1>
-<p id="hint">Which shot worked at ISO 800? Search the screen readings, then compare the captions.</p></div>
+<div class="intro"><span id="source" class="label">Example from two AI talks</span><h1 id="title">What did the number actually measure?</h1>
+<p id="hint">Search for utilization. Nobody says the word out loud, but it changes what the 7x means.</p></div>
 <p id="error" role="alert"></p>
 <div class="filters">
-<label>Search across videos<input id="query" type="search" placeholder="Try ISO 800" maxlength="120" autocomplete="off"></label>
+<label>Search across videos<input id="query" type="search" placeholder="Try utilization" maxlength="120" autocomplete="off"></label>
 <label>Search in<select id="channel"><option value="both">Both sources</option><option value="caption">Captions</option><option value="screen">Screen text</option></select></label>
 <label>Focus<select id="focus"><option value="all">All moments</option><option value="kept">Kept</option><option value="rejected">Rejected</option><option value="context">Context</option></select></label>
 </div>
@@ -53,8 +53,8 @@ footer{margin:26px 0;color:var(--soft);font-size:14px}#jump{display:none}
 <div id="evidence">
 <div class="titleline"><time id="timestamp"></time><strong id="kind"></strong></div>
 <h2 id="video"></h2>
-<div class="screen"><small>ON SCREEN · TRANSCRIBED TEXT</small><p id="screen"></p></div>
-<small>CAPTION</small><p id="caption"></p>
+<div class="screen"><small>WHAT THE SLIDE SHOWED</small><p id="screen"></p></div>
+<small>WHAT THEY SAID</small><p id="caption"></p>
 <button id="jump">Back to matches</button><hr>
 </div>
 <label for="note">What do you want to remember?</label>
@@ -62,67 +62,38 @@ footer{margin:26px 0;color:var(--soft);font-size:14px}#jump{display:none}
 <div class="choices"><small id="noteHelp">Includes all matches with timestamps and both sources.</small><button id="save">Save notes</button></div>
 </section>
 </div>
-<footer>Offline reader · Uses prepared text, labels and times. No video streaming or model calls. Changing filters keeps your draft. Opening another playlist clears it. Saved text files stay on your device.</footer>
+<footer>In the example, what they said is in my own words. Offline reader · Uses prepared text, labels and times. No video streaming or model calls. Changing filters keeps your draft. Opening another playlist clears it. Saved text files stay on your device.</footer>
 </main>
 <noscript>Enable JavaScript to inspect the playlist, or read examples/notes.txt.</noscript>
 <script type="application/json" id="sample">
 {
-  "title": "A night photo walk",
+  "title": "What did the number actually measure?",
   "videos": [
     {
-      "title": "Photographing a neon sign",
+      "title": "Beating RL With Reflection (AI Engineer)",
       "moments": [
         {
-          "seconds": 12,
-          "kind": "context",
-          "caption": "I want to read the letters without losing the shape of the sign.",
-          "screen": "Hotel sign · tripod"
-        },
-        {
-          "seconds": 36,
-          "kind": "rejected",
-          "caption": "Look at the middle of the O. The glow has swallowed the hole.",
-          "screen": "ISO 800 · f/4 · 1/15 s"
-        },
-        {
-          "seconds": 58,
+          "seconds": 473,
           "kind": "kept",
-          "caption": "There it is. I’ll keep this darker one and lift the shadows later.",
-          "screen": "ISO 200 · f/4 · 1/15 s"
+          "caption": "The agent was getting 4.25% on this task. With a better prompt it reached 30.52%, about 7 times more.",
+          "screen": "NPUEval · Mean vector utilization (%) · Starting agent 4.25 · + search 16.33 · + search + MIPROv2 19.03 · GEPA best-1 26.85 · GEPA Pareto 30.52"
         }
       ]
     },
     {
-      "title": "Freezing a cyclist",
+      "title": "Jev and OpenAI's Decisions API compared (Mark Kashef)",
       "moments": [
         {
-          "seconds": 25,
-          "kind": "rejected",
-          "caption": "I can see two edges on the rider’s helmet. I need a faster shutter.",
-          "screen": "ISO 200 · f/2 · 1/60 s"
+          "seconds": 492,
+          "kind": "kept",
+          "caption": "Both got every answer right, because the questions weren't very hard. 155 milliseconds against 146 on average.",
+          "screen": "40 fictional reports · 200 claims · Fixed benchmark · p95 193 ms and 196 ms"
         },
         {
-          "seconds": 74,
+          "seconds": 526,
           "kind": "kept",
-          "caption": "Now the helmet is sharp. I’ll take the extra noise.",
-          "screen": "ISO 800 · f/2 · 1/250 s"
-        }
-      ]
-    },
-    {
-      "title": "Catching the last tram",
-      "moments": [
-        {
-          "seconds": 19,
-          "kind": "context",
-          "caption": "This time I want a streak of light and a sharp station sign.",
-          "screen": "Platform · tripod"
-        },
-        {
-          "seconds": 81,
-          "kind": "kept",
-          "caption": "The tram draws a line from one end of the frame to the other. This one works.",
-          "screen": "ISO 100 · f/8 · 2 s"
+          "caption": "A big difference in speed on the harder task, 181 against 143.",
+          "screen": "60 investigations · Six scripted fault patterns · Median investigation 469 ms and 589 ms"
         }
       ]
     }
@@ -198,10 +169,10 @@ function search(){
 function load(model,demo){
  data=model;
  by('title').textContent=data.title;
- by('source').textContent=demo?'Fictional playlist':'Local playlist';
+ by('source').textContent=demo?'Example from two AI talks':'Local playlist';
  by('hint').hidden=!demo;
  by('note').value=by('query').value=by('error').textContent='';
- by('query').placeholder=demo?'Try ISO 800':'Search for a phrase';
+ by('query').placeholder=demo?'Try utilization':'Search for a phrase';
  by('channel').value='both';by('focus').value='all';
  search();
 }

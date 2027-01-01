@@ -1,43 +1,73 @@
 # YouTube Study
 
-I can remember a setting I saw in a video long after I’ve forgotten who showed it. Searching the transcript only helps if someone said the setting out loud.
+Turn a whole YouTube playlist into notes around your question, including the charts and details that were only on the screen.
 
-YouTube Study lets me search a playlist by what people said and what appeared on screen. I can narrow the results to the moments that answer my question, write a note and keep the timestamps so I can check it later.
+**[Try the demo ↗](https://karthikram398.github.io/youtube-study/)** · Runs in your browser. No sign-in.
 
-![Two ISO 800 matches from different videos. The cyclist shot kept the setting that the neon sign shot rejected.](preview.png)
+![What the speaker said, what the slide showed and what went into my notes. The speaker says performance went up about 7 times. The slide shows it is 1.6 times the best result without GEPA, the method in the talk, and that it measures chip use.](preview.png)
+
+## Why I built it
+
+I learn a lot from long AI talks. The useful part is often a chart or a table that the speaker rushes past.
+
+I tried Gemini and NotebookLM on my playlists. They gave me a decent summary of what was said, and missed things that were only on the screen. I also wanted to choose the question, go through the whole playlist at once, and keep the frame next to the note.
+
+The picture above is a real example. A summary of the audio tells you "7 times better". The slide tells you what it was compared with and what was measured. If I were deciding whether to use this, I'd want the second one.
+
+I hope Gemini gets there. I'd happily stop maintaining this.
+
+## How it works
+
+![Workflow. Start with a playlist and a question, read captions, look at key frames, listen again if something is unclear, write notes with timestamps and have them checked.](workflow.png)
+
+1. **I start with a question.** "What did they measure?" gives me better notes than "summarize this".
+2. **It reads the captions** for every video, to find where the answer might be.
+3. **It looks at the frames that matter:** charts, tables, settings and code.
+4. **It listens again** when something is unclear.
+5. **It writes the notes** with a link to the exact second, then checks them against the video.
+
+I've used it on about 150 videos so far.
+
+## What I had to fix
+
+- **It only looked at the beginning.** In a 24-minute talk, every frame came from the first three minutes. Now it starts with the moments the speaker points at something, then covers the rest.
+- **The cheaper model skipped the warnings.** I tried a free model on my Mac to save money. On one talk it caught about 11 of the 14 points Claude did, and it left out the license limits. I still use Claude for the final notes.
+- **YouTube blocked me.** I queued 167 videos and it stopped answering after 53. The tool now saves its place and waits.
 
 ## Try it in a minute
 
-Choose **Code → Download ZIP** on GitHub, unzip it and open `index.html` in a recent browser. The page works offline. You don’t need an account, a model or an installation.
+The [demo](https://karthikram398.github.io/youtube-study/) uses moments from two real AI talks.
 
-**Which shot worked at ISO 800?** The sample has three fictional photography lessons.
+1. Search for **utilization**. You'll find the slide from the picture above.
+2. Change **Search in** to **Captions**. It disappears, because nobody said the word out loud.
+3. Switch back to **Both sources**, write what you'd want to remember and choose **Save notes**. Mine look like [this](examples/notes.txt).
 
-1. Search for **ISO 800**. Two moments match. Change **Search in** to **Captions**. Both disappear.
-2. Switch to **Both sources**. Select **00:36** in the first video, then **01:14** in the second. The sign lost detail. The faster shutter froze the cyclist.
-3. Choose **Kept** under **Focus** to isolate the cyclist. Switch back to **All moments** to keep the comparison.
-4. Write “The cyclist needed a faster shutter.” and choose **Save notes**. Compare your file with the [example output](examples/notes.txt).
+## What you can use from here
 
-Selecting a timestamp changes the excerpt you’re reading. **Save notes** includes every match, so you can compare multiple videos without losing the counterexample.
+This repo has the reader and the tools that prepare files for it. My full workflow also fetches captions and runs Claude and Codex. It's tied to my own machine, so I've kept that part private.
 
-## Study your own material
+| You want to | Use |
+| --- | --- |
+| Search notes you already have | Copy the [sample playlist](examples/playlist.json), replace the entries and choose **Open JSON** |
+| Turn subtitle files into a searchable playlist | The [study skill](skill/SKILL.md) |
+| Read the text on screen in your own recording | The [screen text tool](tools/README.md) |
 
-- **Already have notes?** Copy the [sample playlist](examples/playlist.json) outside the repository, replace its entries and choose **Open JSON**.
-- **Have subtitles?** The [study skill](skill/SKILL.md) prepares a playlist from local caption files and optional timed screen readings.
-- **Have a video file?** The [local OCR tool](tools/README.md) samples frames and reads visible text. Review numbers against the original recording, especially when a setting changes quickly.
+**Built with:** Claude Code and Codex, yt-dlp for captions, FFmpeg and Tesseract for reading the screen, Qwen on my Mac for some of the first pass, and plain HTML and Python.
 
-In my own studies I also check uncertain speech against audio, inspect individual frames and tailor the write-up to a question. This public reader searches prepared evidence. It doesn’t fetch YouTube links, play videos, transcribe audio or generate a summary for you. The sample’s captions, settings and judgments are all invented.
+<details>
+<summary><b>File format and limits</b></summary>
 
-## Input and privacy
-
-Use a UTF-8 JSON file up to 2 MiB. Give the playlist and each video a `title` of up to 150 characters. Include 1–100 entries in `videos`, each with at least one entry in `moments`. The playlist can contain up to 2,000 moments.
+Use a UTF-8 JSON file up to 2 MiB. Give the playlist and each video a `title` of up to 150 characters. Include 1 to 100 entries in `videos`, each with at least one entry in `moments`, up to 2,000 moments in total.
 
 | Moment field | Meaning |
 | --- | --- |
-| `seconds` | A whole number from 0 to 359999. Combine readings for the same second within a video. |
-| `caption` | What was said at that moment. |
-| `screen` | Text read from the frame. |
-| `kind` | Your judgment. Use `kept`, `rejected` or `context`. The default is `context`. |
+| `seconds` | A whole number from 0 to 359999. Combine readings for the same second |
+| `caption` | What was said |
+| `screen` | Text read from the frame |
+| `kind` | Your judgment: `kept`, `rejected` or `context` (the default) |
 
-Supply at least one of `caption` or `screen`. Keep each on a single line of up to 1,500 characters. Lengths use UTF-16 code units. The reader matches a continuous phrase within either field, ignoring case. A label reflects whoever prepared the file. Check the underlying evidence before using it.
+Each moment needs a `caption` or a `screen`, on one line of up to 1,500 characters. Search matches an exact phrase and ignores case.
 
-The page sends no requests and stores no playlist history. Use files you have permission to study. Downloaded notes include the matching text in plain sight. Keep personal inputs and exports in a private folder outside the checkout. Save your draft before loading another playlist.
+The page stores nothing between visits, so save your notes before you load another playlist. Nothing you load leaves your browser. In the sample, what the speakers said is in my own words. Only use material you have permission to study.
+
+</details>

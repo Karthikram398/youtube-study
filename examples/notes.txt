@@ -1,14 +1,10 @@
-A night photo walk
-Search: ISO 800
+What did the number actually measure?
+Search: utilization
 Source: Both sources
 Focus: All moments
 
-My note: The cyclist needed a faster shutter.
+My note: 7x is against the starting agent. Against the best result without GEPA, it's 1.6x. It measures how busy the chip is, not whether the code is right.
 
-Video 1 · Photographing a neon sign · 00:36 · Rejected
-Screen: ISO 800 · f/4 · 1/15 s
-Caption: Look at the middle of the O. The glow has swallowed the hole.
-
-Video 2 · Freezing a cyclist · 01:14 · Kept
-Screen: ISO 800 · f/2 · 1/250 s
-Caption: Now the helmet is sharp. I’ll take the extra noise.
+Video 1 · Beating RL With Reflection (AI Engineer) · 07:53 · Kept
+Screen: NPUEval · Mean vector utilization (%) · Starting agent 4.25 · + search 16.33 · + search + MIPROv2 19.03 · GEPA best-1 26.85 · GEPA Pareto 30.52
+Caption: The agent was getting 4.25% on this task. With a better prompt it reached 30.52%, about 7 times more.

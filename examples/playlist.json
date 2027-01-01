@@ -1,60 +1,31 @@
 {
-  "title": "A night photo walk",
+  "title": "What did the number actually measure?",
   "videos": [
     {
-      "title": "Photographing a neon sign",
+      "title": "Beating RL With Reflection (AI Engineer)",
       "moments": [
         {
-          "seconds": 12,
-          "kind": "context",
-          "caption": "I want to read the letters without losing the shape of the sign.",
-          "screen": "Hotel sign · tripod"
-        },
-        {
-          "seconds": 36,
-          "kind": "rejected",
-          "caption": "Look at the middle of the O. The glow has swallowed the hole.",
-          "screen": "ISO 800 · f/4 · 1/15 s"
-        },
-        {
-          "seconds": 58,
+          "seconds": 473,
           "kind": "kept",
-          "caption": "There it is. I’ll keep this darker one and lift the shadows later.",
-          "screen": "ISO 200 · f/4 · 1/15 s"
+          "caption": "The agent was getting 4.25% on this task. With a better prompt it reached 30.52%, about 7 times more.",
+          "screen": "NPUEval · Mean vector utilization (%) · Starting agent 4.25 · + search 16.33 · + search + MIPROv2 19.03 · GEPA best-1 26.85 · GEPA Pareto 30.52"
         }
       ]
     },
     {
-      "title": "Freezing a cyclist",
+      "title": "Jev and OpenAI's Decisions API compared (Mark Kashef)",
       "moments": [
         {
-          "seconds": 25,
-          "kind": "rejected",
-          "caption": "I can see two edges on the rider’s helmet. I need a faster shutter.",
-          "screen": "ISO 200 · f/2 · 1/60 s"
+          "seconds": 492,
+          "kind": "kept",
+          "caption": "Both got every answer right, because the questions weren't very hard. 155 milliseconds against 146 on average.",
+          "screen": "40 fictional reports · 200 claims · Fixed benchmark · p95 193 ms and 196 ms"
         },
         {
-          "seconds": 74,
+          "seconds": 526,
           "kind": "kept",
-          "caption": "Now the helmet is sharp. I’ll take the extra noise.",
-          "screen": "ISO 800 · f/2 · 1/250 s"
-        }
-      ]
-    },
-    {
-      "title": "Catching the last tram",
-      "moments": [
-        {
-          "seconds": 19,
-          "kind": "context",
-          "caption": "This time I want a streak of light and a sharp station sign.",
-          "screen": "Platform · tripod"
-        },
-        {
-          "seconds": 81,
-          "kind": "kept",
-          "caption": "The tram draws a line from one end of the frame to the other. This one works.",
-          "screen": "ISO 100 · f/8 · 2 s"
+          "caption": "A big difference in speed on the harder task, 181 against 143.",
+          "screen": "60 investigations · Six scripted fault patterns · Median investigation 469 ms and 589 ms"
         }
       ]
     }
